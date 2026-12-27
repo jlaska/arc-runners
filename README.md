@@ -20,15 +20,18 @@ make test     # run smoke tests
 
 ## CI/CD
 
-GitHub Actions builds and pushes images on every push to `main` that touches a Dockerfile, plus a weekly rebuild for security patches.
+Pull requests build and test both images. Publishing a GitHub Release builds, tests and pushes both images, tagged with the release version.
 
 Dependabot tracks base image updates and GitHub Actions versions.
-Renovate tracks tool versions in `homelab-pr-impact/Dockerfile`.
+Tool versions in `homelab-pr-impact/Dockerfile` are updated by hand.
 
-## Tags
+## Releases
 
-Each image is tagged with:
+1. Merge the change to `main`.
+2. Publish a [GitHub Release](https://github.com/jlaska/arc-runners/releases/new) with a new tag such as `3.0.1` (no `v` prefix).
 
-- `<runner-version>` (e.g. `2.337.0`)
-- `<runner-version>-<YYYYMMDD>` (e.g. `2.337.0-20260912`)
-- `latest`
+Bump the patch version for updates, the minor version for new tools, and the major version for breaking changes. A version can't be published twice.
+
+**Release after every runner update.** GitHub stops sending jobs to runners that fall too far behind, and merging the update doesn't publish it.
+
+Versions start at `3.0.0`. Older `2.x` tags are runner versions, and `latest` is no longer updated.
