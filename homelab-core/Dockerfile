@@ -1,6 +1,6 @@
 FROM ghcr.io/jdx/mise:2026.12.20-debian AS mise
 
-FROM ghcr.io/actions/actions-runner:2.338.2
+FROM ghcr.io/actions/actions-runner:2.339.1
 
 USER root
 
