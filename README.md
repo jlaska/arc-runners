@@ -6,7 +6,7 @@ Custom [Actions Runner Controller (ARC)](https://github.com/actions/actions-runn
 
 | Image | Base | Adds | Use case |
 |-------|------|------|----------|
-| `homelab-core` | `ghcr.io/actions/actions-runner` | `python3-pip`, mise, and the tools in [`homelab-core/mise.toml`](homelab-core/mise.toml) | CI lint, pre-commit and Kustomize jobs |
+| `homelab-core` | `ghcr.io/actions/actions-runner` | `python3-pip` | CI lint and pre-commit jobs |
 | `homelab-pr-impact` | `ghcr.io/actions/actions-runner` | gh, helm, crane, uv, kubectl, node, claude-code | PR impact assessment |
 
 Images are published to `ghcr.io/jlaska/arc-runners/<image>:<tag>`.
